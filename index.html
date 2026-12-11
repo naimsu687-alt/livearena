@@ -338,6 +338,9 @@
     }
     bait.remove();
   }, 800);
+  // Segunda comprobación: si el bloqueador corta los scripts de anuncios, la petición falla
+  fetch("https://capitalhospitals.org/1/5be6f473dd36a47a17f5ea842d831268", { mode: "no-cors", cache: "no-store" })
+    .catch(() => { $("adblock").style.display = "block"; });
 
   // Cuenta atrás
   let left = CONFIG.countdown;
