@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UFC Live Arena – Fight Night Access</title>
+<meta name="description" content="UFC Live Arena: fight cards, event times and community access for every UFC event.">
+
+<!-- =================== CONFIGURACIÓN (solo toca esto) =================== -->
+<script>
+  const CONFIG = {
+    discordInvite: "https://discord.gg/TU_INVITACION",  // invitación de Discord del evento
+    smartlink: "",          // Smartlink / Direct Link de Adsterra (se abre al pulsar "Entrar al Discord")
+    mystakeLink: "https://go.affiliatemystake.com/visit/?bta=3172046&brand=mystake",
+    instagram: "https://instagram.com/livearenamma",   // vuestra cuenta de Instagram
+    supportBot: "https://t.me/UfcLiveArenaBot",       // bot donde mandan la captura
+    countdown: 10,          // segundos de espera
+    eventTitle: "UFC 335 · OLIVEIRA vs LOPES",
+    mainCard: {             // hora del main card en cada idioma
+      en: "Sat Dec 12 · 9 PM ET / Sun Dec 13 · 03:00 CET",
+      es: "Domingo 13 dic · 03:00 (hora España)",
+      fr: "Dimanche 13 déc · 03h00 (heure de Paris)"
+    },
+    fights: [               // cartel (pon los combates del evento)
+      "Charles Oliveira vs Diego Lopes · BMF title",
+      "Alex Pereira vs Sergei Pavlovich",
+      "Brandon Moreno vs Tim Johnson",
+      "Kevin Green vs Gordon",
+      "Pinas vs Ewert"
+    ]
+  };
+</script>
+
+<!-- =================== ANUNCIO 1: POPUNDER (Adsterra) ===================
+     Pega aquí el script del Popunder. Se dispara con el primer clic del usuario.
+     Ejemplo: <script type="text/javascript" src="//plXXXXXX.profitableratecpm.com/xx/xx/xx/xxxx.js"></script>
+========================================================================= -->
+
+<!-- =================== ANUNCIO 2: SOCIAL BAR (Adsterra) =================
+     Pega aquí el script de la Social Bar (va al final del body según Adsterra,
+     pero también funciona aquí).
+========================================================================= -->
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: radial-gradient(circle at top, #2a0a0a 0%, #0b0b0b 55%);
+    background-attachment: fixed;
+    color: #fff;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 24px 16px 40px;
+    min-height: 100vh;
+  }
+  .wrap { width: 100%; max-width: 460px; }
+  .card {
+    background: #141414; border: 1px solid #2a2a2a; border-top: 4px solid #d20a0a;
+    border-radius: 14px; padding: 28px 22px; text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,.6); margin-bottom: 16px;
+  }
+  .langs { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; }
+  .langs button {
+    background: #222; color: #aaa; border: 1px solid #333; border-radius: 20px;
+    padding: 6px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .langs button.on { background: #d20a0a; color: #fff; border-color: #d20a0a; }
+  .brand { font-size: 12px; letter-spacing: 3px; color: #d20a0a; font-weight: 700; margin-bottom: 8px; }
+  h1 { font-size: 22px; font-weight: 800; line-height: 1.25; text-transform: uppercase; margin-bottom: 6px; }
+  .time { color: #bbb; font-size: 14px; margin-bottom: 22px; }
+  .sub { color: #aaa; font-size: 15px; margin-bottom: 20px; min-height: 20px; }
+  .ring {
+    width: 100px; height: 100px; margin: 0 auto 20px; border-radius: 50%;
+    border: 6px solid #2a2a2a; border-top-color: #d20a0a;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; font-weight: 800; animation: spin 1.2s linear infinite;
+  }
+  .ring span { animation: spin 1.2s linear infinite reverse; display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn {
+    display: none; width: 100%; padding: 16px; margin-top: 4px;
+    font-size: 17px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    color: #fff; border: none; border-radius: 10px; cursor: pointer;
+    transition: transform .1s, filter .2s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn:hover { filter: brightness(1.1); }
+  .btn-red { background: #d20a0a; }
+  .btn-discord { background: #5865F2; }
+  .steps { font-size: 12px; color: #777; margin-top: 12px; }
+
+  .vip {
+    background: linear-gradient(135deg, #3b2a00, #1a1300);
+    border: 1px solid #c9a227; border-radius: 14px;
+    padding: 18px; text-align: center; margin-bottom: 16px;
+  }
+  .vip h2 { font-size: 16px; color: #f5c84c; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  .vip p { font-size: 14px; color: #ddd; margin-bottom: 12px; line-height: 1.4; }
+  .vip a {
+    display: inline-block; padding: 12px 22px; border-radius: 8px;
+    background: #f5c84c; color: #111; font-weight: 800; text-decoration: none; font-size: 14px;
+  }
+  .vip small { display: block; margin-top: 10px; font-size: 11px; color: #999; }
+
+  .ig {
+    background: linear-gradient(135deg, #3a0f3f, #1c0a24);
+    border: 1px solid #c13584; border-radius: 14px;
+    padding: 18px; text-align: center; margin-bottom: 16px;
+  }
+  .ig h2 { font-size: 16px; color: #ff6fb5; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .ig ol { text-align: left; font-size: 14px; color: #ddd; margin: 0 0 14px 20px; line-height: 1.6; }
+  .ig .row { display: flex; gap: 8px; }
+  .ig a {
+    flex: 1; padding: 12px 10px; border-radius: 8px; color: #fff; font-weight: 800;
+    text-decoration: none; font-size: 14px;
+  }
+  .ig .a-ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+  .ig .a-tg { background: #229ED9; }
+  .box {
+    background: #141414; border: 1px solid #2a2a2a; border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 16px;
+  }
+  .box h3 { font-size: 14px; letter-spacing: 2px; color: #d20a0a; margin-bottom: 12px; text-transform: uppercase; }
+  .box li { list-style: none; padding: 8px 0; border-bottom: 1px solid #222; font-size: 15px; }
+  .box li:last-child { border-bottom: none; }
+  .faq p { font-size: 14px; color: #bbb; margin-bottom: 10px; line-height: 1.45; }
+  .faq b { color: #fff; }
+  .ad-slot { display: flex; justify-content: center; margin-bottom: 16px; }
+  .adblock {
+    display: none; background: #2a1a00; border: 1px solid #a66b00; color: #ffcc66;
+    font-size: 13px; padding: 10px; border-radius: 8px; margin-bottom: 14px;
+  }
+  .foot { text-align: center; font-size: 12px; color: #555; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Bloque de acceso ===== -->
+  <div class="card">
+    <div class="langs" id="langs">
+      <button data-l="en">🇬🇧 EN</button>
+      <button data-l="es">🇪🇸 ES</button>
+      <button data-l="fr">🇫🇷 FR</button>
+    </div>
+    <div class="brand">UFC LIVE ARENA</div>
+    <h1 id="title"></h1>
+    <div class="time" id="time"></div>
+
+    <div class="adblock" id="adblock"></div>
+    <p class="sub" id="sub"></p>
+    <div class="ring" id="ring"><span id="count"></span></div>
+
+    <button class="btn btn-red" id="btn1"></button>
+    <button class="btn btn-discord" id="btn2"></button>
+    <div class="steps" id="steps"></div>
+  </div>
+
+  <!-- =================== ANUNCIO 3: BANNER 300x250 (Adsterra) ===================
+       Pega aquí el código del banner 300x250 (o Native Banner).
+  ============================================================================== -->
+  <div class="ad-slot">
+  </div>
+
+  <!-- ===== VIP MyStake ===== -->
+  <div class="vip">
+    <h2 id="vipTitle"></h2>
+    <p id="vipText"></p>
+    <a id="vipBtn" target="_blank" rel="noopener"></a>
+    <small>18+ · Play responsibly</small>
+  </div>
+
+  <!-- ===== VIP gratis por seguir en Instagram (solo este evento) ===== -->
+  <div class="ig">
+    <h2 id="igTitle"></h2>
+    <ol id="igSteps"></ol>
+    <div class="row">
+      <a class="a-ig" id="igBtn" target="_blank" rel="noopener"></a>
+      <a class="a-tg" id="tgBtn" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+
+  <!-- ===== Cartel ===== -->
+  <div class="box">
+    <h3 id="cardTitle"></h3>
+    <ul id="fights"></ul>
+  </div>
+
+  <!-- =================== ANUNCIO 4: BANNER 320x50 o NATIVE (Adsterra) ===================
+       Opcional: segundo banner. No pongas más de 2-3 banners en total.
+  ======================================================================================= -->
+  <div class="ad-slot">
+  </div>
+
+  <!-- ===== FAQ (contenido para que aprueben la web) ===== -->
+  <div class="box faq">
+    <h3>FAQ</h3>
+    <div id="faq"></div>
+  </div>
+
+  <div class="foot">© UFC Live Arena · Telegram @ufclivearena</div>
+</div>
+
+<script>
+  const TEXTS = {
+    en: {
+      sub: "Your access link is being prepared...", ready: "Your link is ready ✅",
+      btn1: "Get access link", btn2: "Join the Discord",
+      steps1: "Step 1 of 2", steps2: "Step 2 of 2",
+      adblock: "Ad blocker detected. Ads keep this free — please disable it for this page.",
+      vipTitle: "Lifetime VIP access", vipText: "Sign up and deposit with our link and get permanent VIP streams. Send proof to @UfcLiveArenaBot.",
+      vipBtn: "Get VIP", cardTitle: "Main card", mainLabel: "Main card: ",
+      igTitle: "Free VIP for this event",
+      igSteps: ["Follow us on Instagram", "Take a screenshot showing your username and that you follow us", "Send it to our bot"],
+      igBtn: "Follow on Instagram", tgBtn: "Send screenshot",
+      faq: [
+        ["Is it free?", "Yes. Ads on this page keep access free for everyone."],
+        ["The link doesn't work", "Invites expire after each event. Get a new one here or message @UfcLiveArenaBot."],
+        ["When does it start?", "Check the main card time above. We post the full schedule on Telegram."]
+      ]
+    },
+    es: {
+      sub: "Estamos preparando tu enlace de acceso...", ready: "Tu enlace está listo ✅",
+      btn1: "Obtener enlace", btn2: "Entrar al Discord",
+      steps1: "Paso 1 de 2", steps2: "Paso 2 de 2",
+      adblock: "Bloqueador de anuncios detectado. Los anuncios mantienen esto gratis — desactívalo en esta página.",
+      vipTitle: "VIP de por vida", vipText: "Regístrate y deposita con nuestro enlace y tendrás streams VIP para siempre. Manda la captura a @UfcLiveArenaBot.",
+      vipBtn: "Conseguir VIP", cardTitle: "Cartelera estelar", mainLabel: "Main card: ",
+      igTitle: "VIP gratis para este evento",
+      igSteps: ["Síguenos en Instagram", "Haz una captura donde se vea tu nombre de usuario y que nos sigues", "Mándala a nuestro bot"],
+      igBtn: "Seguir en Instagram", tgBtn: "Enviar captura",
+      faq: [
+        ["¿Es gratis?", "Sí. Los anuncios de esta página mantienen el acceso gratis para todos."],
+        ["El enlace no funciona", "Las invitaciones caducan tras cada evento. Consigue una nueva aquí o escribe a @UfcLiveArenaBot."],
+        ["¿A qué hora empieza?", "Mira la hora del main card arriba. Publicamos el horario completo en Telegram."]
+      ]
+    },
+    fr: {
+      sub: "Ton lien d'accès est en préparation...", ready: "Ton lien est prêt ✅",
+      btn1: "Obtenir le lien", btn2: "Rejoindre le Discord",
+      steps1: "Étape 1 sur 2", steps2: "Étape 2 sur 2",
+      adblock: "Bloqueur de pub détecté. Les pubs gardent l'accès gratuit — désactive-le sur cette page.",
+      vipTitle: "VIP à vie", vipText: "Inscris-toi et dépose avec notre lien pour avoir les streams VIP à vie. Envoie la preuve à @UfcLiveArenaBot.",
+      vipBtn: "Obtenir le VIP", cardTitle: "Carte principale", mainLabel: "Carte principale : ",
+      igTitle: "VIP gratuit pour cet événement",
+      igSteps: ["Abonne-toi à notre Instagram", "Fais une capture où on voit ton pseudo et que tu nous suis", "Envoie-la à notre bot"],
+      igBtn: "Suivre sur Instagram", tgBtn: "Envoyer la capture",
+      faq: [
+        ["C'est gratuit ?", "Oui. Les pubs sur cette page gardent l'accès gratuit pour tous."],
+        ["Le lien ne marche pas", "Les invitations expirent après chaque événement. Prends-en une nouvelle ici ou écris à @UfcLiveArenaBot."],
+        ["Ça commence quand ?", "Regarde l'heure du main card en haut. On publie le programme complet sur Telegram."]
+      ]
+    }
+  };
+  const $ = id => document.getElementById(id);
+
+  // Idioma: el que eligió antes, si no el del móvil, si no inglés
+  let lang;
+  try { lang = localStorage.getItem("lang"); } catch (e) {}
+  if (!TEXTS[lang]) lang = (navigator.language || "en").slice(0, 2);
+  if (!TEXTS[lang]) lang = "en";
+  let t = TEXTS[lang];
+  let stage = 0;        // 0 = cuenta atrás, 1 = paso 1, 2 = paso 2
+  let adblocked = false;
+
+  // Datos fijos
+  $("title").textContent = CONFIG.eventTitle;
+  $("vipBtn").href = CONFIG.mystakeLink;
+  $("igBtn").href = CONFIG.instagram;
+  $("tgBtn").href = CONFIG.supportBot;
+  CONFIG.fights.forEach(f => { const li = document.createElement("li"); li.textContent = f; $("fights").appendChild(li); });
+
+  // Pinta todos los textos en el idioma elegido
+  function render() {
+    t = TEXTS[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll("#langs button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+    $("time").textContent = t.mainLabel + (CONFIG.mainCard[lang] || CONFIG.mainCard.en);
+    $("sub").textContent = stage === 0 ? t.sub : t.ready;
+    $("steps").textContent = stage === 1 ? t.steps1 : stage === 2 ? t.steps2 : "";
+    $("btn1").textContent = t.btn1;
+    $("btn2").textContent = t.btn2;
+    $("adblock").textContent = t.adblock;
+    $("vipTitle").textContent = t.vipTitle;
+    $("vipText").textContent = t.vipText;
+    $("vipBtn").textContent = t.vipBtn;
+    $("cardTitle").textContent = t.cardTitle;
+    $("igTitle").textContent = t.igTitle;
+    $("igSteps").innerHTML = "";
+    t.igSteps.forEach(s => { const li = document.createElement("li"); li.textContent = s; $("igSteps").appendChild(li); });
+    $("igBtn").textContent = t.igBtn;
+    $("tgBtn").textContent = t.tgBtn;
+    $("faq").innerHTML = "";
+    t.faq.forEach(([q, a]) => { const p = document.createElement("p"); p.innerHTML = "<b></b><br>"; p.querySelector("b").textContent = q; p.append(a); $("faq").appendChild(p); });
+  }
+  render();
+
+  // Selector de idioma
+  document.querySelectorAll("#langs button").forEach(b => b.addEventListener("click", () => {
+    lang = b.dataset.l;
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+    render();
+  }));
+
+  // Detección suave de bloqueador (solo avisa, no bloquea)
+  const bait = document.createElement("div");
+  bait.className = "adsbox ad-banner textads banner-ads";
+  bait.style.cssText = "position:absolute;left:-999px;height:10px;width:10px;";
+  document.body.appendChild(bait);
+  setTimeout(() => {
+    if (bait.offsetHeight === 0 || getComputedStyle(bait).display === "none") {
+      $("adblock").style.display = "block";
+    }
+    bait.remove();
+  }, 800);
+
+  // Cuenta atrás
+  let left = CONFIG.countdown;
+  $("count").textContent = left;
+  const timer = setInterval(() => {
+    left--;
+    $("count").textContent = left;
+    if (left <= 0) {
+      clearInterval(timer);
+      $("ring").style.display = "none";
+      $("btn1").style.display = "block";
+      stage = 1;
+      render();
+    }
+  }, 1000);
+
+  // Paso 1: el clic dispara el popunder (lo gestiona el script de Adsterra) y muestra el paso 2
+  $("btn1").addEventListener("click", () => {
+    $("btn1").style.display = "none";
+    $("btn2").style.display = "block";
+    stage = 2;
+    render();
+  });
+
+  // Paso 2: abre el smartlink en otra pestaña y lleva al Discord
+  $("btn2").addEventListener("click", () => {
+    if (CONFIG.smartlink) window.open(CONFIG.smartlink, "_blank");
+    window.location.href = CONFIG.discordInvite;
+  });
+</script>
+</body>
+</html>
