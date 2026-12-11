@@ -362,12 +362,23 @@
   }, 1000);
 
   // Paso 1: el clic dispara el popunder (lo gestiona el script de Adsterra) y muestra el paso 2
-  $("btn1").addEventListener("click", () => {
+  function goStep2() {
+    if (stage !== 1) return;
     $("btn1").style.display = "none";
     $("btn2").style.display = "block";
     stage = 2;
     render();
+  }
+  $("btn1").addEventListener("click", goStep2);
+
+  // Si el usuario se va a ver el anuncio y vuelve, pasamos solos al paso 2
+  let leftPage = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { leftPage = true; return; }
+    if (leftPage && stage === 1) goStep2();
   });
+  window.addEventListener("blur", () => { leftPage = true; });
+  window.addEventListener("focus", () => { if (leftPage && stage === 1) goStep2(); });
 
   // Paso 2: abre el smartlink en otra pestaña y lleva al Discord
   // Discord se abre en una pestaña NUEVA (la que ve el usuario) y esta pestaña pasa al smartlink.
