@@ -87,6 +87,7 @@
   .btn-red { background: #d20a0a; }
   .btn-discord { background: #5865F2; }
   .steps { font-size: 12px; color: #777; margin-top: 12px; }
+  .fallback { display: none; margin-top: 12px; font-size: 14px; color: #8ea1ff; font-weight: 700; }
 
   .vip {
     background: linear-gradient(135deg, #3b2a00, #1a1300);
@@ -158,6 +159,7 @@
     <button class="btn btn-red" id="btn1"></button>
     <button class="btn btn-discord" id="btn2"></button>
     <div class="steps" id="steps"></div>
+    <a id="fallback" class="fallback" target="_blank" rel="noopener"></a>
   </div>
 
   <!-- =================== ANUNCIO 3: BANNER 300x250 (Adsterra) ===================
@@ -220,7 +222,7 @@
   const TEXTS = {
     en: {
       sub: "Your access link is being prepared...", ready: "Your link is ready ✅",
-      btn1: "Get access link", btn2: "Join the Discord",
+      btn1: "Get access link", btn2: "Join the Discord", fallback: "Didn't open? Tap here to join the Discord",
       steps1: "Step 1 of 2", steps2: "Step 2 of 2",
       adblock: "Ad blocker detected. Ads keep this free — please disable it for this page.",
       vipTitle: "Lifetime VIP access", vipText: "Sign up and deposit with our link and get permanent VIP streams. Send proof to @UfcLiveArenaBot.",
@@ -236,7 +238,7 @@
     },
     es: {
       sub: "Estamos preparando tu enlace de acceso...", ready: "Tu enlace está listo ✅",
-      btn1: "Obtener enlace", btn2: "Entrar al Discord",
+      btn1: "Obtener enlace", btn2: "Entrar al Discord", fallback: "¿No se abrió? Pulsa aquí para entrar al Discord",
       steps1: "Paso 1 de 2", steps2: "Paso 2 de 2",
       adblock: "Bloqueador de anuncios detectado. Los anuncios mantienen esto gratis — desactívalo en esta página.",
       vipTitle: "VIP de por vida", vipText: "Regístrate y deposita con nuestro enlace y tendrás streams VIP para siempre. Manda la captura a @UfcLiveArenaBot.",
@@ -252,7 +254,7 @@
     },
     fr: {
       sub: "Ton lien d'accès est en préparation...", ready: "Ton lien est prêt ✅",
-      btn1: "Obtenir le lien", btn2: "Rejoindre le Discord",
+      btn1: "Obtenir le lien", btn2: "Rejoindre le Discord", fallback: "Ça ne s'ouvre pas ? Appuie ici pour rejoindre le Discord",
       steps1: "Étape 1 sur 2", steps2: "Étape 2 sur 2",
       adblock: "Bloqueur de pub détecté. Les pubs gardent l'accès gratuit — désactive-le sur cette page.",
       vipTitle: "VIP à vie", vipText: "Inscris-toi et dépose avec notre lien pour avoir les streams VIP à vie. Envoie la preuve à @UfcLiveArenaBot.",
@@ -305,6 +307,8 @@
     $("steps").textContent = stage === 1 ? t.steps1 : stage === 2 ? t.steps2 : "";
     $("btn1").textContent = t.btn1;
     $("btn2").textContent = t.btn2;
+    $("fallback").textContent = t.fallback;
+    $("fallback").href = CONFIG.discordInvite;
     $("adblock").textContent = t.adblock;
     $("vipTitle").textContent = t.vipTitle;
     $("vipText").textContent = t.vipText;
@@ -366,9 +370,13 @@
   });
 
   // Paso 2: abre el smartlink en otra pestaña y lleva al Discord
+  // Discord se abre en una pestaña NUEVA (la que ve el usuario) y esta pestaña pasa al smartlink.
+  // Así en móvil el usuario siempre llega al Discord y el anuncio se queda detrás.
   $("btn2").addEventListener("click", () => {
-    if (CONFIG.smartlink) window.open(CONFIG.smartlink, "_blank");
-    window.location.href = CONFIG.discordInvite;
+    $("fallback").style.display = "block";
+    const w = window.open(CONFIG.discordInvite, "_blank");
+    if (!w) { window.location.href = CONFIG.discordInvite; return; }   // si bloquea la pestaña nueva, directo al Discord
+    if (CONFIG.smartlink) setTimeout(() => { window.location.href = CONFIG.smartlink; }, 300);
   });
 </script>
 
