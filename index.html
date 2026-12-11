@@ -144,9 +144,9 @@
   <!-- ===== Bloque de acceso ===== -->
   <div class="card">
     <div class="langs" id="langs">
-      <button data-l="en">🇬🇧 EN</button>
-      <button data-l="es">🇪🇸 ES</button>
-      <button data-l="fr">🇫🇷 FR</button>
+      <button data-l="en" data-goatcounter-click="idioma-en">🇬🇧 EN</button>
+      <button data-l="es" data-goatcounter-click="idioma-es">🇪🇸 ES</button>
+      <button data-l="fr" data-goatcounter-click="idioma-fr">🇫🇷 FR</button>
     </div>
     <div class="brand">UFC LIVE ARENA</div>
     <h1 id="title"></h1>
@@ -156,10 +156,10 @@
     <p class="sub" id="sub"></p>
     <div class="ring" id="ring"><span id="count"></span></div>
 
-    <button class="btn btn-red" id="btn1"></button>
-    <button class="btn btn-discord" id="btn2"></button>
+    <button class="btn btn-red" id="btn1" data-goatcounter-click="paso1-obtener-enlace"></button>
+    <button class="btn btn-discord" id="btn2" data-goatcounter-click="paso2-entrar-discord"></button>
     <div class="steps" id="steps"></div>
-    <a id="fallback" class="fallback" target="_blank" rel="noopener"></a>
+    <a id="fallback" class="fallback" data-goatcounter-click="discord-respaldo" target="_blank" rel="noopener"></a>
   </div>
 
   <!-- =================== ANUNCIO 3: BANNER 300x250 (Adsterra) ===================
@@ -182,7 +182,7 @@
   <div class="vip">
     <h2 id="vipTitle"></h2>
     <p id="vipText"></p>
-    <a id="vipBtn" target="_blank" rel="noopener"></a>
+    <a id="vipBtn" data-goatcounter-click="vip-mystake" target="_blank" rel="noopener"></a>
     <small>18+ · Play responsibly</small>
   </div>
 
@@ -191,8 +191,8 @@
     <h2 id="igTitle"></h2>
     <ol id="igSteps"></ol>
     <div class="row">
-      <a class="a-ig" id="igBtn" target="_blank" rel="noopener"></a>
-      <a class="a-tg" id="tgBtn" target="_blank" rel="noopener"></a>
+      <a class="a-ig" id="igBtn" data-goatcounter-click="instagram" target="_blank" rel="noopener"></a>
+      <a class="a-tg" id="tgBtn" data-goatcounter-click="bot-captura" target="_blank" rel="noopener"></a>
     </div>
   </div>
 
@@ -214,7 +214,7 @@
     <div id="faq"></div>
   </div>
 
-  <a class="tg-join" href="https://t.me/ufclivearena" target="_blank" rel="noopener">✈️ Telegram @ufclivearena</a>
+  <a class="tg-join" data-goatcounter-click="telegram-canal" href="https://t.me/ufclivearena" target="_blank" rel="noopener">✈️ Telegram @ufclivearena</a>
   <div class="foot">© UFC Live Arena</div>
 </div>
 
@@ -390,6 +390,9 @@
     if (CONFIG.smartlink) setTimeout(() => { window.location.href = CONFIG.smartlink; }, 300);
   });
 </script>
+
+<!-- ESTADÍSTICAS: GoatCounter (visitas y clics) -->
+<script data-goatcounter="https://ufclivearena.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
 <!-- ANUNCIO 2: SOCIAL BAR (Adsterra) -->
 <script data-cfasync="false" src="https://czernik.org/14/4c8c978d73a668ed92be5a6ebd445b65"></script>
